@@ -28,8 +28,32 @@ To address the aforementioned challenges, this study develops an automated detec
 This figure presents the design of the imaging and acquisition end for online detection. To ensure stable and high-quality acquisition results, the system adopts a uniform blue-light illumination subsystem, synchronized multi-camera line-scan imaging, and distributed cameras.
 
 ## 📊 MSD-SII Dataset & Preparation
-We are releasing the **Mandrel Surface Defect under Strong Industrial Interference (MSD-SII)** benchmark, the first industrial mandrel defect dataset collected under strong interference conditions.
-* **Complexity:** Includes severe defect-like interferences (e.g., water droplets, graphite contamination, oxide scale) to reflect real-world manufacturing challenges.
+We release the **Mandrel Surface Defect under Strong Industrial Interference (MSD-SII)** benchmark, the first industrial mandrel surface defect dataset collected on a real production line under strong interference conditions.
+
+* **Scale & Composition:** **39,955** images (512×512 pixels; **32,088** train / **7,867** test), neatly pre-categorized into **12 industrial scene classes**: 1 target defect class (`Defect`, cropped from 2,287 original 2048×2048 high-resolution defect images split 1,830 train / 457 test at the source-image level), 1 normal surface class (`Normal`), and **10 strong industrial interference classes** (such as oxide scale, graphite contamination, water droplets, water stains, and illumination variation).
+* **Category-wise Pre-organized Asset:** All normal and interference images have already been sorted into dedicated class folders, enabling fine-grained anti-interference evaluation and per-interference false-positive analysis in addition to binary defect segmentation.
+
+### Category Statistics (512×512 Patches)
+
+| # | Category | Group | Train | Test | Total | Share |
+| :-: | :--- | :--- | :---: | :---: | :---: | :---: |
+| 1 | `Defect` | Target Defect | 12,230 | 3,055 | **15,285** | 38.26% |
+| 2 | `Normal` | Normal Surface | 4,713 | 767 | **5,480** | 13.72% |
+| 3 | `Illumination_Variation` | Strong Interference | 2,245 | 584 | **2,829** | 7.08% |
+| 4 | `Image_Blur` | Strong Interference | 2,277 | 518 | **2,795** | 7.00% |
+| 5 | `Graphite_Contamination` | Strong Interference | 179 | 544 | **723** | 1.81% |
+| 6 | `Oxide_Scale` | Strong Interference | 5,431 | 1,227 | **6,658** | 16.66% |
+| 7 | `Water_Droplet` | Strong Interference | 410 | 122 | **532** | 1.33% |
+| 8 | `Water_Stain` | Strong Interference | 1,101 | 258 | **1,359** | 3.40% |
+| 9 | `Mandrel_Head_Area` | Strong Interference | 1,958 | 407 | **2,365** | 5.92% |
+| 10 | `Empty_Image` | Strong Interference | 662 | 141 | **803** | 2.01% |
+| 11 | `Non-working_Area_Boundary` | Strong Interference | 733 | 208 | **941** | 2.36% |
+| 12 | `Non-working_Area` | Strong Interference | 149 | 36 | **185** | 0.46% |
+| — | **Subtotal (10 Interference Classes)** | — | **15,145** | **4,045** | **19,190** | **48.03%** |
+| — | **Subtotal (Normal + 10 Interferences)** | — | **19,858** | **4,812** | **24,670** | **61.74%** |
+| — | **Total (All 12 Classes)** | — | **32,088** | **7,867** | **39,955** | **100.00%** |
+
+> *Note: Each defect patch is paired with pixel-level ground-truth annotations, and all non-defect images (normal and 10 interference categories) have all-zero masks for binary defect segmentation and false-positive rate (FPR) evaluation.*
 
 🔗 **Dataset Download Links:** 
 * **Zenodo:** https://zenodo.org/records/22605606
@@ -37,7 +61,31 @@ We are releasing the **Mandrel Surface Defect under Strong Industrial Interferen
 * **Quark Netdisk / 夸克网盘 (Full Categorized Dataset, pwd: `y71b`):** https://pan.quark.cn/s/a1e43a37c396?pwd=y71b
 
 ### Directory Structure
-After downloading the dataset, please organize it strictly according to the following structure:
+
+The full categorized download organizes the 12 classes by train/test split (for per-category interference analysis):
+
+```text
+MSD-SII/
+├── Defect/
+│   ├── train/                      # 12,230 defect images + annotations
+│   └── test/                       # 3,055 defect images + annotations
+└── Normal_and_Interference/
+    ├── train/                      # 19,858 images across 11 class folders
+    │   ├── Normal/
+    │   ├── Illumination_Variation/
+    │   ├── Image_Blur/
+    │   ├── Graphite_Contamination/
+    │   ├── Oxide_Scale/
+    │   ├── Water_Droplet/
+    │   ├── Water_Stain/
+    │   ├── Mandrel_Head_Area/
+    │   ├── Empty_Image/
+    │   ├── Non-working_Area_Boundary/
+    │   └── Non-working_Area/
+    └── test/                       # 4,812 images across the same 11 class folders
+```
+
+For binary segmentation training with `main.py`, organize the images and corresponding binary masks into `01Dataset/`:
 
 ```text
 01Dataset/
