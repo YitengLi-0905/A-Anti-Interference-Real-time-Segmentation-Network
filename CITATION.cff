@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+title: "AIRSegNet: Anti-Interference Real-time Segmentation Network for Online Mandrel Surface Defect Inspection"
+message: "If you use this code or the MSD-SII dataset in your research, please cite our paper in Journal of Intelligent Manufacturing."
+type: software
+authors:
+  - family-names: "He"
+    given-names: "Qing"
+    email: "heqing@ise.neu.edu.cn"
+    affiliation: "College of Information Science and Engineering, Northeastern University, Shenyang 110819, China"
+  - family-names: "Li"
+    given-names: "Yiteng"
+    email: "liyt14@mails.neu.edu.cn"
+    affiliation: "College of Information Science and Engineering, Northeastern University, Shenyang 110819, China"
+  - family-names: "Peng"
+    given-names: "Wen"
+    affiliation: "State Key Laboratory of Digital Steel, Northeastern University, Shenyang 110819, China"
+repository-code: "https://github.com/YitengLi-0905/A-Anti-Interference-Real-time-Segmentation-Network"
+url: "https://zenodo.org/records/22605606"
+license: MIT
+keywords:
+  - "Mandrel"
+  - "Defect segmentation"
+  - "Edge deployment"
+  - "Machine vision"
+  - "Strong background interference"
+  - "AIRSegNet"
+  - "MSD-SII"
+preferred-citation:
+  type: article
+  title: "An edge-based online mandrel surface defect inspection system under strong industrial interference"
+  authors:
+    - family-names: "He"
+      given-names: "Qing"
+    - family-names: "Li"
+      given-names: "Yiteng"
+    - family-names: "Peng"
+      given-names: "Wen"
+  journal: "Journal of Intelligent Manufacturing"
+  year: 2026
+  doi: "10.1007/s10845-026-03026-8"
+  url: "https://doi.org/10.1007/s10845-026-03026-8"
